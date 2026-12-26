@@ -1,0 +1,79 @@
+{
+  "root": "D:\\AI-Office-SolidCraft",
+  "boss_mode": "claude_cli_with_file_queue_fallback",
+  "required_runtime": "Python 3.14 stdlib only",
+  "python": "C:\\Users\\YOUR_USER\\AppData\\Local\\Python\\bin\\python.exe",
+  "gemini_model": "gemini-4-hydrogen",
+  "gemini_fallback_models": [
+    "gemini-4-hydrogen",
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-flash-latest"
+  ],
+  "gemini_timeout_seconds": 45,
+  "gemini_l2_optional": true,
+  "gemini_model_notes": "May be changed to gemini-3.8-flash or gemini-3.5-flash-lite if enabled for the account.",
+  "mcp_server": "D:\\AI-Office-SolidCraft\\office\\mcp_office_server.py",
+  "solidcraft_gui": "C:\\path\\to\\solidcraft.exe",
+  "auto_office_only": true,
+  "confirmed_tool_paths": {
+    "solidcraft_cli": "C:\\path\\to\\solidcraft-cli.exe",
+    "solidcraft_gui": "C:\\path\\to\\solidcraft.exe",
+    "antigravity_cli": "antigravity.cmd",
+    "antigravity_gui": "C:\\Users\\YOUR_USER\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe",
+    "copilot": "C:\\Users\\YOUR_USER\\AppData\\Local\\GitHubCopilotCLI\\copilot.exe",
+    "codex": "C:\\Users\\YOUR_USER\\AppData\\Local\\OpenAI\\Codex\\bin\\d4f3af0af09861c7\\codex.exe",
+    "claude": "antigravity=",
+    "antigravity": "antigravity_gui=C:\\Users\\YOUR_USER\\AppData\\Local\\Programs\\Antigravity\\Antigravity.exe"
+  },
+  "solidcraft_cli": "C:\\path\\to\\solidcraft-cli.exe",
+  "workers": {
+    "claude": {
+      "mode": "claude_desktop_mcp",
+      "path": "",
+      "reason": "Claude Free is the Desktop MCP host; do not invoke Claude Code CLI"
+    },
+    "codex": {
+      "mode": "auto_cli",
+      "path": "C:\\Users\\YOUR_USER\\AppData\\Local\\OpenAI\\Codex\\bin\\d4f3af0af09861c7\\codex.exe",
+      "reason": "CLI exec exists but exact flags could not be revalidated in sandbox",
+      "help_verified": true,
+      "timeout_seconds": 900,
+      "args_template": [
+        "exec",
+        "--cd",
+        "{design_dir}",
+        "--sandbox",
+        "workspace-write",
+        "{prompt}"
+      ]
+    },
+    "antigravity": {
+      "mode": "file_queue",
+      "path": "C:\\Users\\YOUR_USER\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe",
+      "reason": "IDE oriented; use file queue unless --help confirms headless prompt mode",
+      "help_verified": false
+    },
+    "copilot": {
+      "mode": "auto_cli",
+      "path": "C:\\Users\\YOUR_USER\\AppData\\Local\\GitHubCopilotCLI\\copilot.exe",
+      "mode_fallback": "file_queue",
+      "help_verified": true,
+      "timeout_seconds": 900,
+      "args_template": [
+        "--prompt",
+        "{prompt}",
+        "--allow-all-tools"
+      ]
+    },
+    "gemini": {
+      "mode": "auto_api",
+      "reason": "stdlib Gemini REST; key detected at call time"
+    }
+  },
+  "worker_timeout_seconds": 900,
+  "max_retries": 3,
+  "poll_seconds": 2,
+  "allow_gemini_fallback_for_workers": false
+}

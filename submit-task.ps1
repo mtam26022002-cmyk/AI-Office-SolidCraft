@@ -1,0 +1,3 @@
+param([Parameter(Mandatory=$true)][string]$Worker,[Parameter(Mandatory=$true)][string]$TaskId,[Parameter(Mandatory=$true)][string]$ScFile,[string[]]$Exports=@())
+$Root='D:\AI-Office-SolidCraft'; $env:TEMP="$Root\_runtime\tmp"; $env:TMP=$env:TEMP; $env:PYTHONPYCACHEPREFIX="$Root\_runtime\pycache"; $env:GIT_CONFIG_COUNT='1'; $env:GIT_CONFIG_KEY_0='safe.directory'; $env:GIT_CONFIG_VALUE_0='D:/AI-Office-SolidCraft'
+$Root='D:\AI-Office-SolidCraft'; $Out="$Root\tasks\submissions\$Worker\$TaskId.json"; @{sc_file=(Resolve-Path $ScFile).Path;exports=@($Exports);submitted_at=(Get-Date).ToUniversalTime().ToString('o')} | ConvertTo-Json -Depth 4 | Set-Content -Encoding utf8 $Out; Write-Output $Out

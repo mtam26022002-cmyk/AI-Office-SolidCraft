@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="760" viewBox="-18 -38 152 76" role="img" aria-labelledby="t d">
+<title id="t">WAVE110-C1 mainshaft assembly side elevation</title>
+<desc id="d">Dimensioned schematic in millimetres showing the stepped shaft, four gears, retaining groove, spacer, and two bearings. Gear tooth outlines are schematic.</desc>
+<rect x="-18" y="-38" width="152" height="76" fill="#fff"/>
+<g fill="none" stroke="#27384b" stroke-width="0.35">
+<line x1="-10" y1="0" x2="128" y2="0" stroke="#7d8a99" stroke-dasharray="1.5 1"/>
+<!-- bearing 6201 --> <rect x="-10" y="-16" width="10" height="32" fill="#d9dfe5"/>
+<!-- shaft and 13T gear --> <rect x="-10" y="-6" width="10" height="12" fill="#c7d3df"/><rect x="0" y="-8.5" width="128" height="17" fill="#e9eef5"/><rect x="6" y="-15" width="10" height="30" fill="#8db1d3"/>
+<!-- 22T gear and clutch collar --> <rect x="20" y="-24" width="10" height="48" fill="#f0bc78"/><rect x="30" y="-15" width="0.65" height="30" fill="#e3a14a"/><rect x="30.65" y="-13" width="3.2" height="26" fill="#fff" stroke="#27384b"/><rect x="33.85" y="-15" width="0.65" height="30" fill="#e3a14a"/>
+<!-- 24T gear and three face dogs --> <rect x="38" y="-26.52" width="10" height="53.04" fill="#8cbea2"/><rect x="35" y="-3" width="3" height="6" fill="#6fa887"/><rect x="35" y="-3" width="3" height="6" fill="#6fa887" transform="rotate(120 0 0)"/><rect x="35" y="-3" width="3" height="6" fill="#6fa887" transform="rotate(240 0 0)"/>
+<!-- 18T gear, spacer and 6203 --> <rect x="52" y="-20.39" width="10" height="40.78" fill="#ad9acb"/><rect x="62" y="-12" width="4" height="24" fill="#aab4bf"/><rect x="66" y="-20" width="12" height="40" fill="#d9dfe5"/>
+</g>
+<g font-family="Arial,sans-serif" font-size="1.8" fill="#172334">
+<text x="-9" y="-18">MS_06 6201</text><text x="6" y="-17">MS_01 13T</text><text x="20" y="-26">MS_02 22T</text><text x="38" y="-28">MS_03 24T</text><text x="52" y="-22">MS_04 18T</text><text x="62" y="-14">MS_05</text><text x="66" y="-22">MS_07 6203</text>
+<text x="20" y="28">MS_02 retaining groove: OD30 / root OD26 / width 3.2</text><text x="38" y="32">MS_03 face dogs: 3 at 120 deg, Z35-38</text><text x="-10" y="35">Side elevation schematic; dimensions in mm; gear tooth silhouettes not to scale.</text>
+<line x1="-10" y1="30" x2="78" y2="30" stroke="#27384b" stroke-width="0.2"/><text x="-10" y="29">-10</text><text x="0" y="29">0</text><text x="20" y="29">20</text><text x="38" y="29">38</text><text x="52" y="29">52</text><text x="66" y="29">66</text><text x="78" y="29">78</text><text x="124" y="29">128</text>
+</g></svg>

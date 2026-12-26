@@ -1,0 +1,36 @@
+{
+  "platform_requested": "Windows 10 / PowerShell",
+  "workspace_root": "D:\\AI-Office-SolidCraft",
+  "disk_d_free_bytes": 42473377792,
+  "tools": {
+    "solidcraft_cli": {"path":"D:\\veAI\\solidcraft-cli.exe","version":"0.68.0","help_checked":["--help","mcp --help","run --help","eval --help","render --help","commands","file.export schema"],"run_eval_works":true,"run_save_and_snapshot_exit":"0xC0000005 native access violation after command execution; .sc and PNG not produced"},
+    "solidcraft_app": {"path":"D:\\veAI\\solidcraft.exe","version":"0.68.0"},
+    "claude": {"path":"claude.cmd (PATH; resolves account h2pc)","version":"2.1.79","mode":"auto_cli","help_verified_from_user_saved_dump":true},
+    "codex": {"path":"C:\\Users\\h2pc\\AppData\\Local\\OpenAI\\Codex\\bin\\d4f3af0af09861c7\\codex.exe","version":"0.115.0","noninteractive":"see docs/cli_help_dump.txt"},
+    "copilot": {"path":"C:\\Users\\h2pc\\AppData\\Local\\GitHubCopilotCLI\\copilot.exe","version":"1.0.21-0","noninteractive":"see docs/cli_help_dump.txt"},
+    "antigravity": {"path":"antigravity.cmd (PATH; resolves account h2pc)","version":"1.21.9","mode":"file_queue until help confirms headless prompt"},
+    "python": {"path":"C:\\Users\\h2pc\\AppData\\Local\\Python\\bin\\python.exe","version":"3.15.3","source":"user confirmed"},
+    "py": {"found_path":"C:\\Users\\h2pc\\AppData\\Local\\Microsoft\\WindowsApps\\py.exe","runnable":false},
+    "git": {"path":"D:\\code=app\\Git\\cmd\\git.exe","version":"2.56.1.windows.1","repo_init":"created; git status requires safe.directory but global config was not modified"},
+    "uv": {"found":false},
+    "graphify": {"found":false}
+  },
+  "venv": {"path":"D:\\AI-Office-SolidCraft\\_runtime\\venv","created":false,"reason":"No runnable Python interpreter"},
+  "mcp_options_verified": {"headless":true,"allow_path":true,"compact":true,"param_check_strict":true,"render_gpu":true},
+  "2d_exports": {"native_dxf_svg_pdf":false,"manual_svg_profile_created":true},
+  "files_created_by_this_work": "D:\\AI-Office-SolidCraft only",
+  "user_confirmed_paths_outside_sandbox": {
+    "python": "D:\\python314\\python.exe",
+    "claude": "claude.cmd (PATH resolution until cli_help_dump.txt is readable)",
+    "antigravity_cli": "antigravity.cmd (PATH resolution until cli_help_dump.txt is readable)",
+    "antigravity_gui": "not independently resolved in this sandbox",
+    "copilot": "C:\\Users\\h2pc\\AppData\\Local\\GitHubCopilotCLI\\copilot.exe"
+  },
+  "session_revalidation": "blocked before process start: helper_unknown_error: setup refresh had errors",
+  "help_verified_in_current_session": [],
+  "worker_mode_policy": "Codex/Copilot auto_cli only from saved help; Antigravity GUI file_queue",
+  "boss_mode": "claude_desktop_mcp",
+  "required_runtime": "Python 3.15.3 stdlib only",
+  "python_path": "C:\\Users\\h2pc\\AppData\\Local\\Python\\bin\\python.exe",
+  "claude_code_cli_required": false
+}

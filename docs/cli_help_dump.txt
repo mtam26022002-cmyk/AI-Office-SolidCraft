@@ -1,0 +1,1065 @@
+﻿=== PATHS ===
+codex=C:\Users\h2pc\AppData\Local\OpenAI\Codex\bin\d4f3af0af09861c7\codex.exe
+copilot=C:\Users\h2pc\AppData\Local\GitHubCopilotCLI\copilot.exe
+antigravity=
+
+=== CODEX --help ===
+Codex CLI
+
+If no subcommand is specified, options will be forwarded to the interactive CLI.
+
+Usage: codex [OPTIONS] [PROMPT]
+       codex [OPTIONS] <COMMAND> [ARGS]
+
+Commands:
+  agents            Open the agent command center to browse and switch sessions
+  exec              Run Codex non-interactively [aliases: e]
+  review            Run a code review non-interactively
+  login             Manage login
+  logout            Remove stored authentication credentials
+  mcp               Manage external MCP servers for Codex
+  plugin            Manage Codex plugins
+  app-server        [experimental] Run the app server or related tooling
+  remote-control    [experimental] Manage the app-server daemon with remote control enabled
+  app               Launch the Desktop app (opens the app installer if missing)
+  completion        Generate shell completion scripts
+  update            Update Codex to the latest version
+  doctor            Diagnose local Codex installation, config, auth, and runtime health
+  sandbox           Run commands within a Codex-provided sandbox
+  debug             Debugging tools
+  resume            Resume a previous interactive session (picker by default; use --last to continue
+                    the most recent)
+  queue             Queue a message for an existing session
+  archive           Archive a saved session by id or session name
+  delete            Permanently delete a saved session by id or session name
+  migrate-rollouts  Inspect or migrate legacy local sessions to paginated thread history
+  migrate-nfs-db    [experimental] Migrate configured SQLite databases to DELETE mode in place
+  unarchive         Unarchive a saved session by id or session name
+  fork              Fork a previous interactive session (picker by default; use --last to fork the
+                    most recent)
+  exec-server       [EXPERIMENTAL] Run the standalone exec-server service
+  features          Inspect feature flags
+  help              Print this message or the help of the given subcommand(s)
+
+Arguments:
+  [PROMPT]
+          Optional user prompt to start the session
+
+Options:
+  -c, --config <key=value>
+          Deprecated. Override a legacy configuration key.
+          
+          Prefer a dedicated flag or set the key in `config.toml`. Use dotted paths for nested keys.
+          Values are parsed as TOML or, if parsing fails, as literal strings.
+
+      --enable <FEATURE>
+          Enable a feature (repeatable)
+
+      --disable <FEATURE>
+          Disable a feature (repeatable)
+
+      --remote <ADDR>
+          Connect the TUI to a remote app server endpoint.
+          
+          Accepted forms: `ws://host:port`, `wss://host:port`, `unix://`, or `unix://PATH`.
+
+      --remote-auth-token-env <ENV_VAR>
+          Name of the environment variable containing the bearer token to send to a remote app
+          server websocket
+
+      --strict-config
+          Error out when config.toml contains fields that are not recognized by this version of
+          Codex
+
+      --cloud
+          Open the session on Codex Cloud
+
+      --env <ENV_ID>
+          Use this saved Cloud environment when starting a thread with --cloud
+
+  -i, --image <FILE>...
+          Optional image(s) to attach to the initial prompt
+
+  -m, --model <MODEL>
+          Model the agent should use
+
+      --oss
+          Use open-source provider
+
+      --local-provider <OSS_PROVIDER>
+          Specify which local provider to use (lmstudio or ollama). If not specified with --oss,
+          will use config default or show selection
+
+  -p, --profile <CONFIG_PROFILE_V2>
+          Layer $CODEX_HOME/<name>.config.toml on top of the base user config
+
+  -s, --sandbox <SANDBOX_MODE>
+          Select the sandbox policy to use when executing model-generated shell commands
+          
+          [possible values: read-only, workspace-write, danger-full-access]
+
+      --approve-for-me
+          Route approval requests through automatic review using the workspace-write sandbox.
+          Applies to the initial conversation only. With `codex agents`, applies throughout the
+          session.
+
+      --dangerously-bypass-approvals-and-sandbox
+          Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY
+          DANGEROUS. Intended solely for running in environments that are externally sandboxed
+
+      --dangerously-bypass-hook-trust
+          Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS.
+          Intended only for automation that already vets hook sources
+
+  -C, --cd <DIR>
+          Tell the agent to use the specified directory as its working root
+
+      --worktree
+          Run the session in a new managed Git worktree
+
+      --add-dir <DIR>
+          Additional directories that should be writable alongside the primary workspace
+
+  -a, --ask-for-approval <APPROVAL_POLICY>
+          Configure when the model requires human approval before executing a command
+
+          Possible values:
+          - on-request: The model decides when to ask the user for approval
+          - never:      Never ask for user approval Execution failures are immediately returned to
+            the model
+
+      --search
+          Enable live web search. When enabled, the native Responses `web_search` tool is available
+          to the model (no perΓÇæcall approval)
+
+      --no-alt-screen
+          Disable alternate screen mode
+          
+          Runs the TUI in inline mode, preserving terminal scrollback history.
+
+      --no-daemon
+          Run without the shared background server, even if it is already running
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+
+=== CODEX exec --help ===
+Run Codex non-interactively
+
+Usage: codex exec [OPTIONS] [PROMPT]
+       codex exec [OPTIONS] <COMMAND> [ARGS]
+
+Commands:
+  resume  Resume a previous session by id or pick the most recent with --last
+  fork    Fork a previous session by id into a new session
+  review  Run a code review against the current repository
+  help    Print this message or the help of the given subcommand(s)
+
+Arguments:
+  [PROMPT]
+          Initial instructions for the agent. If not provided as an argument (or if `-` is used),
+          instructions are read from stdin. If stdin is piped and a prompt is also provided, stdin
+          is appended as a `<stdin>` block
+
+Options:
+  -c, --config <key=value>
+          Deprecated. Override a legacy configuration key.
+          
+          Prefer a dedicated flag or set the key in `config.toml`. Use dotted paths for nested keys.
+          Values are parsed as TOML or, if parsing fails, as literal strings.
+
+      --web-search <MODE>
+          Select the built-in web search mode for local exec. Full access can promote cached to live
+          
+          [possible values: disabled, cached, indexed, live]
+
+      --approvals-reviewer <APPROVALS_REVIEWER>
+          Choose the reviewer for on-request or granular approvals in local exec. Resume saves it
+          
+          [possible values: user, auto-review, auto_review]
+
+      --enable <FEATURE>
+          Enable a feature (repeatable)
+
+      --disable <FEATURE>
+          Disable a feature (repeatable)
+
+      --read-memories
+          Read saved memories for a new local prompt or review when memories are enabled
+
+      --no-read-memories
+          Skip reading saved memories for a new local prompt or review
+
+      --service-tier <TIER>
+          Request a service tier for a new local prompt, fork, or review (e.g. fast or flex)
+
+      --subagents
+          Enable subagent tools by default for a new local thread.
+          
+          With models that use the legacy tool selection, features.multi_agent=false can keep the
+          tools disabled.
+
+      --no-subagents
+          Disable subagent tools by default for a new local thread.
+          
+          The thread can retain this choice on resume and fork. Enabling features.multi_agent_v2
+          takes precedence over this preference.
+
+      --cloud
+          Open the session on Codex Cloud
+
+      --env <ENV_ID>
+          Use this saved Cloud environment when starting a thread with --cloud
+
+      --reasoning-summary <REASONING_SUMMARY>
+          Set the reasoning summary in local exec and review. On resume, replaces the saved summary
+          
+          [possible values: auto, concise, detailed, none]
+
+      --verbosity <VERBOSITY>
+          Set response detail for supported models in local exec and review
+          
+          [possible values: low, medium, high]
+
+      --effort <LEVEL>
+          Reasoning effort for the conversation (for example, high). Cloud saves it on the thread
+
+      --remote <ADDR>
+          Connect to an existing app server. New turns inherit the thread's model and effort. Use
+          --model and --effort to update those defaults. A prompt joining an active goal turn uses
+          that turn's settings
+
+      --remote-auth-token-env <ENV_VAR>
+          Environment variable containing the remote WebSocket bearer token
+
+      --strict-config
+          Error out when config.toml contains fields that are not recognized by this version of
+          Codex
+
+  -i, --image <FILE>...
+          Optional image(s) to attach to the initial prompt
+
+  -m, --model <MODEL>
+          Model the agent should use
+
+      --oss
+          Use open-source provider
+
+      --local-provider <OSS_PROVIDER>
+          Specify which local provider to use (lmstudio or ollama). If not specified with --oss,
+          will use config default or show selection
+
+  -p, --profile <CONFIG_PROFILE_V2>
+          Layer $CODEX_HOME/<name>.config.toml on top of the base user config
+
+  -s, --sandbox <SANDBOX_MODE>
+          Select the sandbox policy to use when executing model-generated shell commands
+          
+          [possible values: read-only, workspace-write, danger-full-access]
+
+      --approve-for-me
+          Route approval requests through automatic review using the workspace-write sandbox
+
+      --dangerously-bypass-approvals-and-sandbox
+          Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY
+          DANGEROUS. Intended solely for running in environments that are externally sandboxed
+
+      --dangerously-bypass-hook-trust
+          Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS.
+          Intended only for automation that already vets hook sources
+
+  -C, --cd <DIR>
+          Tell the agent to use the specified directory as its working root
+
+      --worktree
+          Run the session in a new managed Git worktree
+
+      --add-dir <DIR>
+          Additional directories that should be writable alongside the primary workspace
+
+      --thread-source <SOURCE>
+          Source classification for newly created or forked threads
+
+      --cyber-access-program <PROGRAM>
+          Request an experimental Cyber access program for this turn (OpenAI provider only). Omit to
+          use server defaults. Not supported with review; fork requires a prompt
+          
+          [possible values: standard, daybreak_blue, daybreak_red]
+
+      --skip-git-repo-check
+          Allow running Codex outside a Git repository
+
+      --trust
+          Save trust for this project and future chats, including MCP commands outside the sandbox.
+          Persists even with --ephemeral. Does not override an explicitly untrusted project
+
+      --ephemeral
+          Run without persisting session files to disk
+
+      --ignore-user-config
+          Do not load `$CODEX_HOME/config.toml`; auth still uses `CODEX_HOME`
+
+      --ignore-rules
+          Do not load user or project execpolicy `.rules` files
+
+      --output-schema <FILE>
+          Path to a JSON Schema file describing the model's final response shape. Not supported with
+          review
+
+      --color <COLOR>
+          Specifies color settings for use in the output
+          
+          [default: auto]
+          [possible values: always, never, auto]
+
+      --json
+          Print events to stdout as JSONL
+
+  -o, --output-last-message <FILE>
+          Specifies file where the last message from the agent should be written
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+
+=== COPILOT --help ===
+Usage: copilot [OPTIONS] [COMMAND]
+
+GitHub Copilot CLI - An AI-powered coding assistant.
+
+Start an interactive session to chat with Copilot, or use -p/--prompt for
+non-interactive scripting. Copilot can edit files, run shell commands, search
+your codebase, and more ΓÇö all with configurable permissions.
+
+Run `copilot <command> --help` for details on any subcommand.
+
+Commands:
+  app          Open the GitHub Copilot app
+  login        Authenticate with Copilot
+  help         Display help information
+  init         Initialize Copilot instructions
+  config       Manage configuration settings
+  update       Download the latest version
+  version      Display version information
+  workflow     Run dynamic workflows
+  sessions     Manage saved sessions
+  memories     Manage memories
+  plugin       Manage plugins
+  mcp          Manage MCP servers
+  skill        Manage skills
+  instruction  Inspect instruction sources
+  lsp          Inspect language server configuration
+  sandbox      Manage command sandboxing
+  completion   Generate a shell completion script
+
+Options:
+      --acp
+          Start as Agent Client Protocol server
+      --add-dir <directory>
+          Allow file access to a directory and load its .github/skills
+          and .github/agents as trusted configuration (can be used
+          multiple times). A relative path resolves against the
+          session working directory (the --resume/--worktree/-C
+          directory), whatever order the options appear in
+      --add-github-mcp-tool <tool>
+          Add a tool to enable for the GitHub MCP server instead of
+          the default CLI subset (can be used multiple times). Use "*"
+          for all tools.
+      --add-github-mcp-toolset <toolset>
+          Add a toolset to enable for the GitHub MCP server in addition
+          to the default CLI subset (can be used multiple times). Use
+          "default" for the server's default toolsets or "all" for all
+          toolsets.
+      --additional-mcp-config <json>
+          Additional MCP servers configuration as JSON string or file
+          path (prefix with @) (can be used multiple times; augments
+          config from ~/.copilot/mcp-config.json for this session). A
+          relative @ path resolves against the session working
+          directory (the --resume/--worktree/-C directory) and a
+          leading ~/ expands to your home directory
+      --agent <agent>
+          Specify a custom agent to use
+      --allow-all
+          Enable all permissions (equivalent to --allow-all-tools
+          --allow-all-paths --allow-all-urls)
+      --allow-all-mcp-server-instructions
+          Include initialization instructions from all MCP servers in
+          the system prompt instead of only allowlisted servers
+      --allow-all-paths
+          Disable file path verification and allow access to any path
+      --allow-all-tools
+          Allow all tools to run automatically without confirmation.
+          Non-interactive mode cannot ask, so it denies tool requests
+          that no allow rule (or `--assisted-approval`) approves.
+          Run `copilot help environment` for what COPILOT_ALLOW_ALL
+          accepts and what exact "true" grants [env: COPILOT_ALLOW_ALL=]
+      --allow-all-urls
+          Allow access to all URLs without confirmation
+      --allow-tool [<tools>...]
+          Tools the CLI has permission to use; will not prompt for
+          permission. Takes rules like 'shell(npm:*)' for every npm
+          command or 'write' for all file edits. Rules last for this
+          run. Run `copilot help permissions` for the rule syntax
+      --allow-url [<urls>...]
+          Allow access to specific URLs or domains
+      --assisted-approval
+          Review tool permission requests with the assisted-approval
+          safety judge instead of approving them outright. The judge
+          is probabilistic and not a security boundary. Only for
+          non-interactive runs (-p, piped input, or `copilot workflow
+          run`); in an interactive session use /permissions assisted.
+          Takes precedence over --allow-all-tools when the judge
+          engages. Ignored, with a warning, when managed policy
+          blocks it. (env: COPILOT_ASSISTED_APPROVAL)
+      --attachment <path>
+          Attach an image, audio file or native document to the
+          initial prompt in non-interactive mode (repeatable)
+      --auto-tier <preference>
+          Set the Auto routing profile by its exact advertised ID
+          (validated against the available catalog)
+      --autopilot
+          Start in autopilot mode
+      --available-tools [<tools>...]
+          Only these tools will be available to the model
+      --banner
+          Show the startup banner
+      --bash-env [<value>]
+          Enable BASH_ENV support for bash shells (on|off); saved
+          to your settings for later sessions
+      --blind
+          Blind model evaluation: hide model identity and usage details
+          for this launch (requires --model). Disables the Sessions sidebar.
+  -C <directory>
+          Change working directory before doing anything else
+      --choice <value>
+          Allowed answer for --decision choice (repeat at least twice)
+      --connect [<sessionId>]
+          Connect directly to a remote session (optionally specify
+          session ID or task ID)
+      --context <tier>
+          Set the context window tier (overrides persisted setting) [possible values: default, long_context]
+      --continue
+          Resume the most recent session from this repository
+          and branch, falling back to this repository, this
+          folder, then any session
+      --decision <kind>
+          Use one-shot decision inference instead of the agent loop
+          (requires -p/--prompt; piped stdin is context).
+          Refusals exit with a nonzero status. [possible values: boolean, choice]
+      --deny-tool [<tools>...]
+          Tools the CLI does not have permission to use; will not
+          prompt for permission. Takes rules like 'shell(git push)'
+          or 'write(.env)'. Deny rules win over every allow, even
+          --allow-all and --yolo. Run `copilot help permissions`
+          for the rule syntax
+      --deny-url [<urls>...]
+          Deny access to specific URLs or domains, takes precedence
+          over --allow-url
+      --disable-builtin-mcps
+          Disable all built-in MCP servers (currently:
+          github-mcp-server, githubiq)
+      --disable-client-telemetry
+          Disable Copilot-owned GitHub and Entra telemetry
+          (does not affect OpenTelemetry or server-side telemetry)
+      --disable-mcp-server <server-name>
+          Disable an MCP server by name (case-insensitive; exact matches take precedence; repeatable)
+      --disallow-temp-dir
+          Prevent automatic access to the system temporary directory (and your /tmp files on macOS)
+      --dynamic-retrieval <category=on|off>
+          Enable or disable embeddings-based dynamic retrieval per
+          category and persist the choice (category: skills).
+          Repeatable, e.g. --dynamic-retrieval skills=off
+      --enable-all-github-mcp-tools
+          Enable all GitHub MCP server tools instead of the default
+          CLI subset. Overrides --add-github-mcp-toolset and
+          --add-github-mcp-tool options.
+      --enable-mcp-server <server-name>
+          Enable an MCP server disabled in settings for this run only;
+          nothing is persisted (can be used multiple times)
+      --enable-memory
+          Enable memory in prompt mode (disabled by default)
+      --excluded-tools [<tools>...]
+          These tools will not be available to the model
+      --experimental
+          Enable experimental features; saved to your settings for
+          later sessions
+      --extension-preload <file>
+          Load a trusted Node.js module into every extension process
+          before the extension. Use an absolute .cjs or .mjs file path.
+          Repeatable in load order. Granted read-only sandbox access.
+      --extension-sdk-path <directory>
+          Override the bundled @microsoft/copilot-sdk injected into
+          extension subprocesses with a local `copilot-sdk/` folder.
+          Invalid paths fall back to the bundled SDK. Has an effect
+          only when extensions are enabled, which by default needs
+          experimental mode (--experimental).
+      --fleet
+          Run the prompt in fleet mode (parallel subagent
+          orchestration); combine with -i, -p, or piped stdin
+  -h, --help
+          Print help
+  -i, --interactive <prompt>
+          Start interactive mode and automatically execute this prompt
+      --log-dir <directory>
+          Set log file directory (default: ~/.copilot/logs/)
+      --log-level <level>
+          Set the log level [possible values: none, error, warning, info, debug, all, default]
+      --max-ai-credits <credits>
+          Set max AI credits for this session
+      --max-autopilot-continues <count>
+          Maximum number of continuation messages in autopilot mode [default: 5]
+      --mcp-github-auth <server=origin>
+          Send the signed-in GitHub account credential only to this
+          explicit --additional-mcp-config server and approved origin.
+          HTTPS is required except for literal loopback HTTP. Never
+          put a token in this argument. Can be used multiple times.
+      --mode <mode>
+          Set the initial agent mode [possible values: interactive, plan, autopilot]
+      --model <model>
+          Set the AI model to use (use 'auto' to let Copilot pick
+          automatically)
+      --mouse [<value>]
+          Enable mouse support in alt screen mode (on|off); saved
+          to your settings for later sessions
+  -n, --name <name>
+          Set a name for the new session
+      --no-ask-user
+          Disable the ask_user tool (the agent can still ask in its
+          replies, but not through the question form)
+      --no-auto-update
+          Disable downloading CLI updates automatically. Copilot then
+          runs the version bundled in the executable you launched
+          rather than a newer previously downloaded one
+      --no-bash-env
+          Disable BASH_ENV support for bash shells; saved to your
+          settings
+      --no-color
+          Disable all color output
+      --no-custom-instructions
+          Disable loading of custom instructions from AGENTS.md and
+          related files
+      --no-eager-powershell-resolution
+          Disable background PowerShell prompt resolution on Windows
+      --no-experimental
+          Disable experimental features; saved to your settings
+      --no-mouse
+          Disable mouse support in alt screen mode; saved to your
+          settings
+      --output-format <format>
+          Output format: 'text' (default) or 'json' (JSONL, one JSON
+          object per line) [possible values: text, json]
+      --plan
+          Start in plan mode (combine with --mode autopilot to
+          auto-approve the plan and implement it autonomously)
+      --plugin-dir <directory>
+          Load a plugin from a local directory (can be used multiple
+          times). A relative path resolves against the session working
+          directory (the --resume/--worktree/-C directory), whatever
+          order the options appear in
+  -p, --prompt <text>
+          Execute a prompt in non-interactive mode (exits after
+          completion)
+      --reasoning-effort <level>
+          Set the reasoning effort level; supported levels depend on the model [possible values: none, minimal, low, medium, high, xhigh, max]
+  -r, --resume [<value>]
+          Resume from a previous session (optionally specify existing
+          session ID, task ID, ID prefix, or name; name matching is
+          exact, case-insensitive)
+      --sandbox
+          Run this session's shell commands inside the OS-level
+          sandbox for this run only (does not change your saved
+          sandbox setting)
+      --screen-reader
+          Enable screen reader optimizations
+      --secret-env-vars [<vars>...]
+          Environment variable names to remove from shell and MCP
+          server environments. Their values are also masked in some
+          output, such as --output-format json, but a value that
+          reaches a tool result another way still goes to the model
+          and is saved in the session history
+          (e.g., --secret-env-vars=MY_KEY,OTHER_KEY)
+      --session-id <id>
+          Resume an existing session or task by ID, or set the UUID
+          for a new session
+      --share [<path>]
+          Share session to markdown file after completion in
+          non-interactive mode (default: ./copilot-session-<id>.md)
+      --share-gist
+          Share session to a secret GitHub gist after completion in
+          non-interactive mode
+  -s, --silent
+          Output only the agent response (no stats), useful for
+          scripting with -p
+      --stream <mode>
+          Enable or disable streaming mode [possible values: on, off]
+      --sync-session[=<on|off>]
+          Enable or disable read-only account history sync for this
+          run only (omitted: use configured/default behavior).
+          Without a value, enables sync; does not enable incoming control. [possible values: on, off]
+      --trust-folder
+          Trust the resolved working directory's configuration for
+          one new prompt-mode session only (no saved trust or tool,
+          path, or URL approvals)
+      --usage-output-file <file>
+          Write final usage statistics as JSON to the specified file
+          when the session ends, also for -p and --silent runs: AI
+          credits, premium requests, and input, output, cache and
+          reasoning tokens per model and per agent (main and each
+          subagent)
+  -v, --version
+          show version information
+      --yolo
+          Enable all permissions (equivalent to --allow-all-tools
+          --allow-all-paths --allow-all-urls)
+
+Help Topics:
+  acp              Agent Client Protocol and foreground activity
+  agents           Custom agents
+  billing          AI credit usage
+  commands         Interactive Mode Commands
+  config           Configuration Settings
+  environment      Environment Variables
+  extensions       Extensions
+  hooks            Hooks
+  input            Input and Keys
+  limits           Session Limits Controls
+  logging          Logging
+  lsp              Language Servers
+  mcp              MCP Servers
+  monitoring       Monitoring with OpenTelemetry
+  network          Corporate proxies and certificates
+  parallel-work    Working in Parallel
+  permissions      Permissions
+  providers        Models and providers (BYOK)
+  providers-env    Provider environment variables (legacy)
+  providers-local  Models you bring or run yourself
+  sandbox          Command Sandboxing
+  sessions         Sessions
+  skills           Skills and custom slash commands
+  timeline         Timeline and Tool Output
+
+Examples:
+  # Start interactive mode
+  $ copilot
+
+  # Start interactive mode and automatically execute a prompt
+  $ copilot -i "Fix the bug in main.js"
+
+  # Execute a prompt in non-interactive mode (exits after completion)
+  $ copilot -p "Fix the bug in main.js" --allow-all-tools
+
+  # Ask a decision model a yes/no question
+  $ copilot -p "Is this a bug report?" --decision boolean --output-format json
+
+  # Classify input from stdin using a decision model
+  $ copilot -p "Classify this issue" --decision choice --choice bug --choice feature < issue.txt
+
+  # Trust this checkout's configuration for one prompt-mode session only
+  $ copilot --trust-folder -p "Summarize this project"
+
+  # Enable all permissions with a single flag
+  $ copilot -p "Fix the bug in main.js" --allow-all
+  $ copilot -p "Fix the bug in main.js" --yolo
+
+  # Start with a specific model
+  $ copilot --model gpt-5.6-sol
+
+  # Resume the most recent session for this repository
+  $ copilot --continue
+
+  # Resume a previous session using session picker
+  $ copilot --resume
+
+  # Resume a specific session by ID
+  $ copilot --resume=<session-id>
+
+  # Name a new session
+  $ copilot --name="my feature"
+
+  # Start a new session with a specific UUID
+  $ copilot --session-id=0cb916db-26aa-40f2-86b5-1ba81b225fd2
+
+  # Resume or attach to an existing session or task by ID
+  $ copilot --session-id=<session-or-task-id>
+
+  # Resume a session by name
+  $ copilot --resume="my feature"
+
+  # Resume a session by ID prefix (7+ hex chars)
+  $ copilot --resume=0cb916d
+
+  # Resume with auto-approval
+  $ copilot --allow-all-tools --resume
+
+  # Allow access to additional directory
+  $ copilot --add-dir /home/user/projects
+
+  # Allow multiple directories
+  $ copilot --add-dir ~/workspace --add-dir /tmp
+
+  # Disable path verification (allow access to any path)
+  $ copilot --allow-all-paths
+
+  # Allow all git commands except git push
+  $ copilot --allow-tool='shell(git:*)' --deny-tool='shell(git push)'
+
+  # Allow all file editing
+  $ copilot --allow-tool='write'
+
+  # Allow all but one specific tool from MCP server with name "MyMCP"
+  $ copilot --deny-tool='MyMCP(denied_tool)' --allow-tool='MyMCP'
+
+  # Allow GitHub API access (defaults to HTTPS)
+  $ copilot --allow-url=github.com
+
+  # Deny access to specific domain over HTTPS
+  $ copilot --deny-url=https://malicious-site.com
+  $ copilot --deny-url=malicious-site.com
+
+  # Allow all URLs without confirmation
+  $ copilot --allow-all-urls
+
+  # Initialize Copilot instructions for a repository
+  $ copilot init
+
+Learn More:
+  Use `copilot <command> --help` for more information about a command.
+  Read the documentation at https://docs.github.com/copilot/how-tos/copilot-cli
+
+
+=== REAL PATHS (h2pc) ===
+USERPROFILE=C:\Users\h2pc
+claude=
+antigravity=
+antigravity_gui=C:\Users\h2pc\AppData\Local\Programs\Antigravity\Antigravity.exe
+
+=== CLAUDE LOCAL 2.1.358 ===
+claude=D:\AI-Office-SolidCraft\_runtime\npm-tools\node_modules\.bin\claude.cmd
+Usage: claude [options] [command] [prompt]
+
+Claude Code - starts an interactive session by default, use -p/--print for
+non-interactive output
+
+Arguments:
+  prompt                                Your prompt
+
+Options:
+  --add-dir <directories...>            More directories Claude can access
+  --agent <agent>                       Agent for the current session. Overrides
+                                        the 'agent' setting.
+  --agents <json-or-file>               JSON object defining custom agents, or
+                                        with --print the path to a file that
+                                        holds one (e.g. '{"reviewer":
+                                        {"description": "Reviews code",
+                                        "prompt": "You are a code reviewer"}}')
+  --allow-account-switch                When resuming, let your current sign-in
+                                        continue a session that was started with
+                                        another account or an API key (only
+                                        works with --print)
+  --allow-dangerously-skip-permissions  Enable bypassing all permission checks
+                                        as an option, without it being enabled
+                                        by default. Recommended only for
+                                        sandboxes with no internet access.
+  --allowedTools, --allowed-tools <tools...>
+      Comma or space-separated list of tool names to allow (e.g. "Bash(git *)
+      Edit")
+  --append-system-prompt <prompt>       Add text to the end of the default
+                                        system prompt
+  --autocompact <auto|tokens>           Auto-compact window size (auto, or at
+                                        least 100k tokens)
+  --ax-screen-reader                    Render screen-reader friendly output
+                                        (flat text, no decorative borders or
+                                        animations).
+  --bg, --background                    Start the session in the background and
+                                        return immediately. Prints the id that
+                                        `claude attach`, `logs`, `stop` and `rm`
+                                        take; `claude agents` lists them. With
+                                        --resume <session-id>, continues that
+                                        session in the background under the same
+                                        ID, or starts a copy and says so when
+                                        the session is already running
+  --bare                                Minimal mode: skip hooks (those defined
+                                        in settings and by installed plugins;
+                                        features built into Claude Code and the
+                                        hooks of your organization's managed
+                                        plugins are unaffected), LSP, plugin
+                                        sync, attribution, auto-memory,
+                                        background prefetches, keychain reads,
+                                        and CLAUDE.md auto-discovery. Sets
+                                        CLAUDE_CODE_SIMPLE=1. Anthropic auth is
+                                        strictly ANTHROPIC_API_KEY or
+                                        apiKeyHelper via --settings (OAuth and
+                                        keychain are never read). Third-party
+                                        providers (Bedrock/Vertex/Foundry) use
+                                        their own credentials. Skills still
+                                        resolve via /skill-name. Explicitly
+                                        provide context via:
+                                        --system-prompt[-file],
+                                        --append-system-prompt[-file], --add-dir
+                                        (CLAUDE.md dirs), --mcp-config,
+                                        --settings, --agents, --plugin-dir.
+  --betas <betas...>                    Beta headers to include in API requests
+                                        (API key users only)
+  --brief                               Turn on the SendUserMessage tool, which
+                                        Claude uses to message you
+  --chrome                              Turn on Claude in Chrome
+  --cloud [description|session_id|url]  Create a cloud session with the given
+                                        description, or attach to an existing
+                                        one by session ID or claude.ai/code URL
+  -c, --continue                        Continue the most recent conversation in
+                                        the current directory
+  --dangerously-skip-permissions        Bypass all permission checks.
+                                        Recommended only for sandboxes with no
+                                        internet access.
+  -d, --debug [filter]                  Enable debug mode with optional category
+                                        filtering (e.g., --debug=hooks,mcp or
+                                        --debug='!hooks,!mcp')
+  --debug-file <path>                   Write debug logs to a specific file path
+                                        (implicitly enables debug mode)
+  --desktop                             Open in the Claude Desktop app instead
+                                        of the terminal (with --continue or
+                                        --resume <id> to pick the session)
+  --disable-slash-commands              Disable all skills and commands
+  --disallowedTools, --disallowed-tools <tools...>
+      Comma or space-separated list of tool names to deny (e.g. "Bash(git *)
+      Edit")
+  --effort <level>                      Effort level for the current session
+                                        (low, medium, high, xhigh, max)
+  --environment <environment_id>        Create a new cloud session that runs on
+                                        the given self-hosted environment
+                                        (ccpool_...).
+  --exclude-dynamic-system-prompt-sections
+      Move per-machine sections (cwd, env info, memory paths, git status) from
+      the system prompt into the first user message. Improves cross-user
+      prompt-cache reuse. Only applies with the default system prompt (ignored
+      with --system-prompt). (default: false)
+  --fallback-model <model>              Models to fall back to when the main
+                                        model is busy or unavailable
+                                        (comma-separated, in order). The main
+                                        model is tried again at the start of
+                                        each turn.
+  --file <specs...>                     Files to download at startup. Format:
+                                        file_id:relative_path (e.g., --file
+                                        file_abc:doc.txt file_def:img.png)
+  --fork-session                        When resuming, create a new session ID
+                                        instead of reusing the original (use
+                                        with --resume or --continue)
+  --forward-subagent-text               Forward subagent text and thinking
+                                        blocks as assistant/user messages with
+                                        parent_tool_use_id set (only works with
+                                        --print and --output-format=stream-json)
+  --from-pr [value]                     Resume a session linked to a PR by
+                                        number or URL, or pick from a list
+                                        (optionally with a search term)
+  -h, --help                            Display help for command
+  --ide                                 Automatically connect to IDE on startup
+                                        if exactly one valid IDE is available
+  --include-hook-events                 Include all hook lifecycle events in the
+                                        output stream (only works with
+                                        --output-format=stream-json)
+  --include-partial-messages            Include partial message chunks as they
+                                        arrive (only works with --print and
+                                        --output-format=stream-json)
+  --input-format <format>               Input format (only works with --print):
+                                        "text" (default), or "stream-json"
+                                        (realtime streaming input) (choices:
+                                        "text", "stream-json")
+  --json-schema <schema>                JSON Schema for structured output
+                                        validation (only works with --print).
+                                        Example:
+                                        {"type":"object","properties":{"name":{"type":"string"}},"required":["name"]}
+  --max-budget-usd <amount>             Maximum dollar amount to spend on API
+                                        calls (only works with --print)
+  --mcp-config <configs...>             Load MCP servers from JSON files or
+                                        strings (space-separated)
+  --model <model>                       Model for the current session. Use an
+                                        alias for the latest model (e.g.
+                                        'fable', 'opus', or 'sonnet') or a
+                                        model's full name.
+  -n, --name <name>                     Set a display name for this session
+                                        (shown in the prompt box, /resume
+                                        picker, and terminal title). Also names
+                                        a new cloud session.
+  --no-chrome                           Turn off Claude in Chrome
+  --no-session-persistence              Don't save sessions to disk; they can't
+                                        be resumed (only works with --print)
+  --output-format <format>              Output format (only works with --print):
+                                        "text" (default), "json" (single
+                                        result), or "stream-json" (realtime
+                                        streaming) (choices: "text", "json",
+                                        "stream-json")
+  --permission-mode <mode>              Permission mode to use for the session
+                                        (choices: "acceptEdits", "auto",
+                                        "bypassPermissions", "manual",
+                                        "dontAsk", "plan")
+  --permission-prompts <target>         Who answers permission prompts with
+                                        --print: "host" (the SDK host or
+                                        --permission-prompt-tool) or "none"
+                                        (nobody: anything that would prompt is
+                                        denied automatically; the permission
+                                        mode still decides everything else)
+                                        (choices: "host", "none", default:
+                                        "host")
+  --plugin-dir <path>                   Load a plugin from a directory or .zip
+                                        for this session only; a folder of
+                                        plugins loads each child (repeatable:
+                                        --plugin-dir A --plugin-dir B.zip)
+                                        (default: [])
+  --plugin-url <url>                    Fetch a plugin .zip from a URL for this
+                                        session only (repeatable: --plugin-url A
+                                        --plugin-url B) (default: [])
+  -p, --print                           Print response and exit (useful for
+                                        pipes). Note: The workspace trust dialog
+                                        is skipped when Claude is run in
+                                        non-interactive mode (via -p, or when
+                                        stdout is not a TTY, e.g. piped or
+                                        redirected output). Only use this in
+                                        directories you trust. Settings files
+                                        that fail validation are silently
+                                        ignored in this mode (no error dialog is
+                                        shown).
+  --prompt-suggestions [value]          Turn on prompt suggestions. In print/SDK
+                                        mode, sends a prompt_suggestion message
+                                        after each turn with a predicted next
+                                        user prompt (choices: "true", "false",
+                                        "1", "0", "yes", "no", "on", "off",
+                                        preset: "true")
+  --remote-control [name]               Start an interactive session with Remote
+                                        Control enabled (optionally named)
+  --remote-control-session-name-prefix <prefix>
+      Prefix for auto-generated Remote Control session names (default: hostname)
+  --replay-user-messages                Re-emit user messages from stdin back on
+                                        stdout for acknowledgment (only works
+                                        with --input-format=stream-json and
+                                        --output-format=stream-json)
+  --restricted                          Restricted mode: removes the built-in
+                                        tools that run commands or code (Bash,
+                                        PowerShell and the other code-running
+                                        tools) and WebFetch unless --tools names
+                                        them, and ignores user, project and
+                                        local settings files (managed settings
+                                        and --settings still apply; add
+                                        --strict-mcp-config to skip MCP servers
+                                        too). Also starts no plugin language
+                                        servers, confines the file tools to the
+                                        working directories (--add-dir
+                                        included), refuses bypassPermissions,
+                                        and lets only a person or the configured
+                                        permission handler approve writes to
+                                        settings, git and tool-configuration
+                                        files.
+  -r, --resume [value]                  Resume a conversation by session ID or
+                                        name, or pick from a list (optionally
+                                        with a search term)
+  --safe-mode                           Start with all customizations
+                                        (CLAUDE.md, skills, installed plugins,
+                                        hooks, MCP servers, custom commands and
+                                        agents, output styles, workflows, custom
+                                        themes, keybindings, and more) disabled
+                                        ΓÇö useful for troubleshooting a broken
+                                        configuration. Admin-managed (policy)
+                                        settings and the hooks of managed
+                                        plugins still apply. Auth, model
+                                        selection, built-in tools and plugins,
+                                        and permissions work normally. Sets
+                                        CLAUDE_CODE_SAFE_MODE=1.
+  --session-id <uuid>                   Use a specific session ID for the
+                                        conversation (must be a valid UUID)
+  --setting-sources <sources>           Comma-separated list of setting sources
+                                        to load (user, project, local).
+  --settings <file-or-json>             Settings file or JSON string to load
+                                        more settings from
+  --strict-mcp-config                   Only use built-in MCP servers and those
+                                        from --mcp-config, ignoring all other
+                                        MCP configurations
+  --system-prompt <prompt>              System prompt to use for the session
+  --system-prompt-snapshot <on|off>     Record the system prompt once per
+                                        conversation and reuse it verbatim on
+                                        every request and resume. on (the
+                                        default, except under --bare outside
+                                        cloud and background sessions): the
+                                        prompt is rendered on the conversation's
+                                        first request ΓÇö a --system-prompt or
+                                        --append-system-prompt included ΓÇö sent,
+                                        and recorded; every later request and
+                                        resume sends the record as-is, even when
+                                        a later launch passes different text,
+                                        until the conversation is compacted.
+                                        off: never record; the prompt is
+                                        rendered fresh every request (for
+                                        iterating on prompt text). (choices:
+                                        "on", "off")
+  --teleport [session]                  Resume a teleport session, optionally
+                                        specify session ID or link
+  --tmux                                Create a tmux session for the worktree
+                                        (requires --worktree). Uses iTerm2
+                                        native panes when available; use
+                                        --tmux=classic for traditional tmux.
+  --tools <tools...>                    Built-in tools to make available: "" for
+                                        none, "default" for the default set, or
+                                        tool names (e.g. "Bash,Edit,Read")
+  --verbose                             Override the verbose setting
+  -v, --version                         Output the version number
+  -w, --worktree [name]                 Create a git worktree for this session
+                                        (optionally named)
+
+Commands:
+  accept-program [path]                 Let Claude Code run a moved or newly
+                                        installed program, such as git or bwrap.
+                                        With no path, list what changed.
+  agents [options]                      Manage background agents
+  attach <id|name>                      Open a background session in this
+                                        terminal. <id> is the short id that
+                                        `claude --bg` prints and `claude agents`
+                                        lists. Part of the session name works
+                                        too
+  auth                                  Manage authentication
+  auto-mode                             Inspect or reset auto mode configuration
+  doctor                                Check the health of your Claude Code
+                                        installation. Reads settings files in
+                                        the current directory without a trust
+                                        prompt.
+  gateway [options]                     Run the enterprise auth/telemetry
+                                        gateway
+  import [options] [source]             Import config from another AI coding
+                                        agent into Claude Code
+  install [options] [target]            Install the Claude Code native build.
+                                        Use [target] to pick a version (stable,
+                                        latest, or a version number)
+  logs <id|name>                        Print a background session's recent
+                                        terminal output
+  mcp                                   Configure and manage MCP servers
+  plugin|plugins                        Manage Claude Code plugins
+  purge [options] [path]                Delete a project's Claude Code data
+                                        (transcripts, tasks, file history, and
+                                        its entry in ~/.claude.json) from this
+                                        computer only
+  respawn [options] [id]                Restart a background session, or all of
+                                        them with --all, so it runs the current
+                                        Claude Code version
+  rm <id>                               If it's safe, remove a background
+                                        session from the list and delete its
+                                        worktree. Its conversation is kept:
+                                        `claude --resume` lists it. Works on
+                                        sessions that have already exited
+  setup-token                           Set up a long-lived authentication token
+                                        (requires Claude subscription)
+  stop|kill <id>                        Stop a background session. Its
+                                        conversation is kept: `claude attach
+                                        <id>` opens it again, `claude --resume`
+                                        works once it is stopped
+  ultrareview [options] [target]        Run a cloud-hosted multi-agent code
+                                        review of the current branch (or a PR
+                                        number / base branch) and print the
+                                        findings
+  update|upgrade                        Check for updates and install if
+                                        available; package-manager installs
+                                        update through the package manager
+

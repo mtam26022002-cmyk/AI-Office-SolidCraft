@@ -1,0 +1,10 @@
+{
+  "servers": {
+    "solidcraft": {
+      "type": "stdio",
+      "command": "D:\\veAI\\solidcraft-cli.exe",
+      "args": ["mcp", "--headless", "--allow-path", "D:\\AI-Office-SolidCraft", "--compact"],
+      "env": {"SOLIDCRAFT_MCP_COMPACT": "1"}
+    }
+  }
+}

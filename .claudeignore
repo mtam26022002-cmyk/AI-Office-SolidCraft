@@ -1,0 +1,7 @@
+_runtime/
+logs/
+*.stl
+*.obj
+*.3mf
+*.step
+*.stp

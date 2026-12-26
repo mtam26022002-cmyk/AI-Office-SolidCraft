@@ -1,0 +1,19 @@
+{
+  "pass": true,
+  "expected_volume_mm3": 58869.02664470767,
+  "expected_fail_volume_12mm_mm3": 70642.83197364921,
+  "measured_volume_mm3": 58869.02664470767,
+  "fail_detected": true,
+  "fail_fix_instructions": "Bounding box Z mismatch: measured 12.000 mm, expected 10.000 mm (delta +2.000 mm; tolerance 0.050 mm).\nVolume mismatch: measured 70642.832 mm³, expected 58869.027 mm³ (absolute error 11773.805 mm³; 20.000% > tolerance 1.000%).\nA target_bbox_mm was configured but eval.bbox_mm is missing or unreadable.\nVolume mismatch: measured 70642.832 mm^3, target 58869.027 mm^3, delta +11773.805 mm^3 (20.000% error; tolerance 1.000%).\nVolume: measured 70642.832 mm^3, target 58869.027 mm^3, absolute delta +11773.805 mm^3 (20.000% error; tolerance 1.000%). | Bounding box mismatch: Z.max: actual=12.000 mm vs target=10.000 mm (delta=+2.000 mm)",
+  "run_exit": 0,
+  "run_crash": "",
+  "artifacts": {
+    "D:\\AI-Office-SolidCraft\\designs\\smoke-test\\plate.sc": 43463,
+    "D:\\AI-Office-SolidCraft\\designs\\smoke-test\\plate.step": 22508,
+    "D:\\AI-Office-SolidCraft\\designs\\smoke-test\\plate.stl": 552184,
+    "D:\\AI-Office-SolidCraft\\designs\\smoke-test\\plate.svg": 304,
+    "D:\\AI-Office-SolidCraft\\designs\\smoke-test\\iso.png": 58856,
+    "D:\\AI-Office-SolidCraft\\designs\\smoke-test\\top.png": 28556
+  },
+  "boss_mode": "mock"
+}

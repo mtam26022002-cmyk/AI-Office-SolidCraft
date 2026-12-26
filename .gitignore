@@ -1,0 +1,35 @@
+# Runtime, cache, temp & local backups
+_runtime/
+__pycache__/
+*.py[cod]
+*.bak
+*.tmp
+*.log
+
+# Bi mat & cau hinh rieng theo tung may
+.env
+.env.*
+config/office_config.json
+
+# Cac job cu / loi / tam thoi (giu lai smoke-test va mau chuan neu can)
+tasks/escalated/
+tasks/submissions/
+tasks/pending/
+designs/JOB-*/
+!designs/JOB-20261225-190809-A69781/
+# Secrets & local env
+config/secrets.env
+*.env
+!*.env.example
+!config/secrets.env.example
+# Local logs & past task history (keep empty folders via .gitkeep)
+logs/*
+!logs/.gitkeep
+tasks/assigned/*
+!tasks/assigned/.gitkeep
+tasks/backlog/*
+!tasks/backlog/.gitkeep
+tasks/done/*
+!tasks/done/.gitkeep
+tasks/state/*
+!tasks/state/.gitkeep

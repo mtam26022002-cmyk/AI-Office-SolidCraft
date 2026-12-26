@@ -1,0 +1,7 @@
+{
+  "cli_version": "0.68.0",
+  "usage_verified": ["run", "eval", "snapshot", "render", "mcp", "commands", "exec"],
+  "mcp": {"headless": true, "allow_path": true, "compact": true, "strict_schema": "call_command/batch validation; --param-check strict", "gpu_render": "--render-gpu"},
+  "exports": ["step", "stl", "json"],
+  "2d_export": "No DXF/SVG/PDF native format reported by file.export schema; SVG side profile can be generated from measured plate geometry by office tooling."
+}
